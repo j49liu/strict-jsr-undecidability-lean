@@ -1,0 +1,17 @@
+name = "strict_stability"
+version = "0.1.0"
+defaultTargets = ["StrictStability"]
+weakLeanArgs = ["-j2"]
+
+[leanOptions]
+autoImplicit = false
+pp.unicode.fun = true
+warningAsError = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "StrictStability"

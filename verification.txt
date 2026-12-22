@@ -1,0 +1,455 @@
+Undecidability of strict stability for two positive rational matrices
+Lean project verification, 22 December 2026
+
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+mathlib v4.35.0 at 56a005855ea17e0b0958f73ec801ae140b0a1679
+
+Run these commands from the Lean project directory.
+$ export LC_ALL=C
+$ sha256sum StrictStability.lean StrictStability/*.lean Audit.lean Examples.lean Results.lean lake-manifest.json lean-toolchain lakefile.toml | sha256sum
+9c9049777774b9525df3451d956827d3db05a5399fa57d2c4f7c523f9dce2880  -
+
+$ lake build
+Build completed successfully (3553 jobs).
+The comparison directory started with only source files and a pinned
+dependency cache. Overlap and the root import were added in a final build.
+All 154 project modules, including the root, are reachable.
+All compiled project .olean files in the two trees are byte-identical.
+
+$ lake env lean -j2 -DwarningAsError=true Examples.lean
+Passed in both builds.
+$ lake env lean -j2 -DwarningAsError=true Audit.lean
+Audited 4801 declarations across 154 modules.
+The audit allows only propext, Classical.choice, and Quot.sound.
+
+$ lake env leanchecker -v StrictStability
+Checked the following modules in the clean tree.
+replaying StrictStability.GrowthLimit
+replaying StrictStability.Through
+replaying StrictStability.Recognition
+replaying StrictStability.FoldingWindows
+replaying StrictStability.Approach
+replaying StrictStability.GaloisPolynomial
+replaying StrictStability.FoldingLocality
+replaying StrictStability.FoldingRows
+replaying StrictStability.FullConsequences
+replaying StrictStability.QueueMarked
+replaying StrictStability.PhaseChoice
+replaying StrictStability.FoldingRemainder
+replaying StrictStability.Overlap
+replaying StrictStability.Decision
+replaying StrictStability.GraphInput
+replaying StrictStability.Tensor
+replaying StrictStability.QueueInitialization
+replaying StrictStability.CodingSimilarity
+replaying StrictStability.Main
+replaying StrictStability.Local
+replaying StrictStability.UniformOrder
+replaying StrictStability.CodingRadius
+replaying StrictStability.FoldingRecurrence
+replaying StrictStability.FoldingDetector
+replaying StrictStability.CodingBits
+replaying StrictStability.CodingLoss
+replaying StrictStability.CounterLoops
+replaying StrictStability.Growth
+replaying StrictStability.Language
+replaying StrictStability.CodingBounds
+replaying StrictStability.RationalFolding
+replaying StrictStability.SimExtract
+replaying StrictStability.CodingRational
+replaying StrictStability.Padding
+replaying StrictStability.ProgramInput
+replaying StrictStability.FoldingSquareBase
+replaying StrictStability.FactorPrimrec
+replaying StrictStability.SimDepth
+replaying StrictStability.ComplexTensor
+replaying StrictStability.SimUnmarked
+replaying StrictStability.FoldingTaylorProduct
+replaying StrictStability.QueueCounter
+replaying StrictStability.PhaseLimit
+replaying StrictStability.PhaseSums
+replaying StrictStability.Denominators
+replaying StrictStability.PolynomialComputation
+replaying StrictStability.PhaseSync
+replaying StrictStability.PhaseDepths
+replaying StrictStability.CounterMarked
+replaying StrictStability.FoldingSquare
+replaying StrictStability.FoldingRadius
+replaying StrictStability.CounterFinite
+replaying StrictStability.FoldingLanguage
+replaying StrictStability.SimpleFactor
+replaying StrictStability.MarkerPath
+replaying StrictStability.FoldingConvergence
+replaying StrictStability.GraphFamilies
+replaying StrictStability.PhaseRows
+replaying StrictStability.FoldingLoss
+replaying StrictStability.FoldingIdentity
+replaying StrictStability.CodingAffine
+replaying StrictStability.MarkerPeriod
+replaying StrictStability.PhaseWitness
+replaying StrictStability.PhaseResidues
+replaying StrictStability.Consequences
+replaying StrictStability.Paperfolding
+replaying StrictStability.PhaseDirectives
+replaying StrictStability.FactorTest
+replaying StrictStability.FoldingMatrix
+replaying StrictStability.CodingWalk
+replaying StrictStability.CodingParse
+replaying StrictStability.FoldingCheck
+replaying StrictStability.Margins
+replaying StrictStability.Folding
+replaying StrictStability.EncodedTracks
+replaying StrictStability.MarginBound
+replaying StrictStability.CodingLemma
+replaying StrictStability.CodingExistence
+replaying StrictStability.FourthPower
+replaying StrictStability.EdgeLimit
+replaying StrictStability.Graph
+replaying StrictStability.Positive
+replaying StrictStability.Spectral
+replaying StrictStability.FoldingRoots
+replaying StrictStability.Simulation
+replaying StrictStability.SimAdmit
+replaying StrictStability.PhaseGrid
+replaying StrictStability.CodingWindow
+replaying StrictStability.FoldingHolomorphic
+replaying StrictStability.Assembly
+replaying StrictStability.Marker
+replaying StrictStability.FoldingPolynomial
+replaying StrictStability.Selection
+replaying StrictStability.PhaseTarget
+replaying StrictStability.Compact
+replaying StrictStability.SimRules
+replaying StrictStability.Affine
+replaying StrictStability.SimRay
+replaying StrictStability.Sliding
+replaying StrictStability.FoldingStep
+replaying StrictStability.CounterPrimitive
+replaying StrictStability.Dyadic
+replaying StrictStability.PhaseScale
+replaying StrictStability.QueueLemma
+replaying StrictStability.CounterCompiler
+replaying StrictStability.FoldingDefects
+replaying StrictStability.PhaseCoverage
+replaying StrictStability.FoldingRealization
+replaying StrictStability.SimCenter
+replaying StrictStability.Substochastic
+replaying StrictStability.Package
+replaying StrictStability.FoldingComparison
+replaying StrictStability.FoldingJets
+replaying StrictStability.FoldingCuts
+replaying StrictStability.SimFinite
+replaying StrictStability.SimMarks
+replaying StrictStability.FoldingCoarse
+replaying StrictStability.PositiveFolding
+replaying StrictStability.GraphReduction
+replaying StrictStability.CodingTransfer
+replaying StrictStability.Track
+replaying StrictStability.PhaseChecks
+replaying StrictStability.FoldingSeries
+replaying StrictStability.FoldingExpansion
+replaying StrictStability.GraphSearch
+replaying StrictStability.MarginTransfer
+replaying StrictStability.FoldingBridge
+replaying StrictStability.Phase
+replaying StrictStability.Queue
+replaying StrictStability.SimRealize
+replaying StrictStability.WordSearch
+replaying StrictStability.PhaseReflection
+replaying StrictStability.FoldingRadiusAlgebra
+replaying StrictStability.Junction
+replaying StrictStability.CodingBasis
+replaying StrictStability.EdgePolynomial
+replaying StrictStability.FoldingSquareMatrix
+replaying StrictStability.CounterSearch
+replaying StrictStability.TensorDescent
+replaying StrictStability.Statements
+replaying StrictStability.Coding
+replaying StrictStability.Reindex
+replaying StrictStability.TensorOrbit
+replaying StrictStability.CodingDecoder
+replaying StrictStability.CodingWalsh
+replaying StrictStability.PhaseBoth
+replaying StrictStability.Reduction
+replaying StrictStability.FoldingPaper
+replaying StrictStability.GaloisDescent
+replaying StrictStability.Aperiodicity
+replaying StrictStability.Detection
+replaying StrictStability.SixRows
+replaying StrictStability.CodingPerturbation
+replaying StrictStability
+Replay exit 0
+
+$ lake env leanchecker --fresh -v StrictStability
+replaying StrictStability with --fresh
+Replay exit 0
+
+$ lake env lean -j2 -DwarningAsError=true Results.lean
+StrictStability.strict_stability_iff {ι d : Type} [Fintype d] [DecidableEq d] (A : ι → Matrix d d ℝ) [Fintype ι]
+  [Nonempty ι] : jsr A < 1 ↔ ∃ n, 0 < n ∧ ∀ (w : List ι), w.length = n → ‖word A w‖ < 1
+StrictStability.peak_root_limit {ι d : Type} [Fintype ι] [Nonempty ι] [Fintype d] [DecidableEq d]
+  (A : ι → Matrix d d ℝ) : Filter.Tendsto (fun n => peak A n ^ (↑n)⁻¹) Filter.atTop (nhds (jsr A))
+StrictStability.RationalFamily.stability_re {m d : ℕ} [NeZero m] [NeZero d] :
+  REPred fun x => jsr (RationalFamily.decode x) < 1
+StrictStability.Folding.clock_family :
+  ∃ d x x_1 i V A,
+    Fintype.card d = 27648 ∧
+      Descent.PolyRat V ∧
+        (∀ (b : Bool), V 0 b = Matrix.single i i 1) ∧
+          (∀ (t : ℝ), A t = Coding.conjugate (V t) (Coding.basis i)) ∧
+            Descent.PolyRat A ∧
+              (∀ (b : Bool) (j k : d),
+                  ∃ f,
+                    Primrec f ∧
+                      ∀ (z : ℕ × ℕ),
+                        0 < z.2 → 0 < (f z).2 ∧ A (↑z.1 / ↑z.2) b j k = (↑(f z).1.1 - ↑(f z).1.2) / ↑(f z).2) ∧
+                ∀ (x_2 : ℚ), 0 < x_2 → x_2 ≤ 1 → Folding.Clock (A ↑x_2)
+StrictStability.Graph.Input.compile :
+  ∃ d,
+    0 < d ∧
+      ∃ f,
+        Primrec f ∧
+          ∀ (g : Graph.Input.Table),
+            Graph.Input.Valid g →
+              have A := RationalFamily.decode (f g);
+              Affine.PairPromise (1 / 2) A ∧ (jsr A = 1 ↔ Graph.Input.Accepts g) ∧ (jsr A < 1 ↔ ¬Graph.Input.Accepts g)
+StrictStability.Queue.finite_tables :
+  ∃ m,
+    0 < m ∧
+      ∃ f,
+        Primrec f ∧
+          ∀ (c : Nat.Partrec.Code), Queue.FiniteTables.WellFormed (f c) ∧ (Queue.FiniteTables.Solvable (f c) ↔ ¬Halts c)
+StrictStability.Coding.coding_lemma (r m : ℕ) [NeZero r] [NeZero m] (ε : ℝ) (he : 0 < ε) (he' : ε < 1) :
+  ∃ d h δ,
+    0 < d ∧
+      0 < h ∧
+        0 < δ ∧
+          ∀ (P : Fin m → Coding.Quadratic (Fin r)),
+            (∀ (i : Fin m),
+                Coding.RationalMatrix (P i).B₀ ∧ Coding.RationalMatrix (P i).B₁ ∧ Coding.RationalMatrix (P i).B₂) →
+              (∀ (i : Fin m), max ‖(P i).B₀ - Matrix.single 0 0 1‖ (max ‖(P i).B₁‖ ‖(P i).B₂‖) < δ) →
+                ∃ C B E,
+                  Coding.RationalMatrix C ∧
+                    Coding.RationalMatrix B ∧
+                      Coding.RationalMatrix E ∧
+                        ∀ t ∈ Set.Icc 0 1,
+                          have D := fun a => if a = 0 then C else (1 - t) • B + t • E;
+                          (∀ (a : Fin 2) (i j : Fin d), (1 - ε) / ↑d < D a i j ∧ D a i j < (1 + ε) / ↑d) ∧
+                            jsr D ^ h = jsr (Coding.original P t) ∧
+                              jsr D = jsr (Coding.original P t) ^ (1 / ↑h) ∧
+                                (SchurWords D ↔ SchurWords (Coding.original P t))
+StrictStability.program_input (ε : ℚ) (he : 0 < ε) (he' : ε < 1) :
+  ∃ d,
+    0 < d ∧
+      ∃ f,
+        Primrec f ∧
+          ∀ (z : Nat.Partrec.Code × ℕ),
+            have A := RationalFamily.decode (f z);
+            Affine.PairPromise ε A ∧ ((z.1.eval z.2).Dom ↔ jsr A < 1) ∧ (¬(z.1.eval z.2).Dom ↔ jsr A = 1)
+StrictStability.main_reduction : MainReduction
+StrictStability.fixed_line : Affine.FixedLine
+StrictStability.all_conclusions : AllConclusions
+StrictStability.uniform_order_lines : ∃ d, 0 < d ∧ ∀ (ε : ℚ), 0 < ε → ε < 1 → ∃ X s, Affine.LineConclusions ε X s
+StrictStability.eventual_order_lines :
+  ∃ n, 0 < n ∧ ∀ d ≥ n, ∀ (ε : ℚ), 0 < ε → ε < 1 → ∃ X s, Affine.LineConclusions ε X s
+StrictStability.local_lines :
+  ∃ d₀,
+    0 < d₀ ∧
+      ∀ d ≥ d₀,
+        ∀ (ε a : ℚ), 0 < ε → ε < 1 → 0 < a → a ≤ ε / 16 → ∃ X s, Affine.LineConclusions ε X s ∧ Margins.Prescribed a X
+def StrictStability.Margins.Prescribed : {d : ℕ} → ℚ → RationalFamily.Data 3 d → Prop :=
+fun {d} a Y =>
+  ∃ f,
+    Function.Injective f ∧
+      ∀ (t : ℝ) (b : Fin 2) (i : Fin d),
+        ∑ j, Affine.family Y t b i j = Margins.profile (f 0) (f 1) i ↑a ∧
+          ∑ j, Affine.family Y t b j i = Margins.profile (f 2) (f 3) i ↑a
+def StrictStability.Margins.profile : {I : Type} → [DecidableEq I] → I → I → I → ℝ → ℝ :=
+fun {I} [DecidableEq I] p q i a => (1 + if i = p then a else 0) - if i = q then a else 0
+StrictStability.substochastic_iff {ι d : Type} [Fintype ι] [Nonempty ι] [Fintype d] [DecidableEq d] [Nonempty d]
+  (A : ι → Matrix d d ℝ) (hp : ∀ (a : ι) (i j : d), 0 < A a i j) (hu : ∀ (a : ι) (i : d), rowsum (A a) i ≤ 1) :
+  jsr A < 1 ↔ ∀ (a : ι), ∃ i, rowsum (A a) i < 1
+def StrictStability.MainReduction : Prop :=
+∃ d,
+  0 < d ∧
+    ∃ f,
+      Computable f ∧
+        ∀ (c : Nat.Partrec.Code),
+          have A := RationalFamily.decode (f c);
+          (∀ (w : List (Fin 2)), ‖word A w‖ ≤ 3) ∧ AllSchur A ∧ (Halts c → jsr A < 1) ∧ (¬Halts c → jsr A = 1)
+def StrictStability.Affine.FixedLine : Prop :=
+∀ (ε : ℚ),
+  0 < ε →
+    ε < 1 →
+      ∃ d, 0 < d ∧ ∃ X, Affine.Controlled ε X ∧ CEComplete (Affine.StableAt X) ∧ ¬ComputablePred (Affine.StableAt X)
+structure StrictStability.Affine.PairPromise {d : ℕ} (ε : ℚ) (A : Fin 2 → Matrix (Fin d) (Fin d) ℝ) : Prop
+number of parameters: 3
+fields:
+  StrictStability.Affine.PairPromise.positive : ∀ (a : Fin 2) (i j : Fin d), 0 < A a i j
+  StrictStability.Affine.PairPromise.entries : ∀ (a : Fin 2) (i j : Fin d),
+      (1 - ↑ε) / ↑d < A a i j ∧ A a i j < (1 + ↑ε) / ↑d
+  StrictStability.Affine.PairPromise.bounded : ∀ (w : List (Fin 2)), ‖word A w‖ ≤ 3
+  StrictStability.Affine.PairPromise.schur : AllSchur A
+  StrictStability.Affine.PairPromise.radius : jsr A ≤ 1
+constructor:
+  StrictStability.Affine.PairPromise.mk {d : ℕ} {ε : ℚ} {A : Fin 2 → Matrix (Fin d) (Fin d) ℝ}
+    (positive : ∀ (a : Fin 2) (i j : Fin d), 0 < A a i j)
+    (entries : ∀ (a : Fin 2) (i j : Fin d), (1 - ↑ε) / ↑d < A a i j ∧ A a i j < (1 + ↑ε) / ↑d)
+    (bounded : ∀ (w : List (Fin 2)), ‖word A w‖ ≤ 3) (schur : AllSchur A) (radius : jsr A ≤ 1) : Affine.PairPromise ε A
+structure StrictStability.AllConclusions : Prop
+number of parameters: 0
+fields:
+  StrictStability.AllConclusions.main : MainReduction
+  StrictStability.AllConclusions.fixed : Affine.FixedLine
+  StrictStability.AllConclusions.lines : ∀ (ε : ℚ), 0 < ε → ε < 1 → ∃ d, 0 < d ∧ ∃ X s, Affine.LineConclusions ε X s
+constructor:
+  StrictStability.AllConclusions.mk (main : MainReduction) (fixed : Affine.FixedLine)
+    (lines : ∀ (ε : ℚ), 0 < ε → ε < 1 → ∃ d, 0 < d ∧ ∃ X s, Affine.LineConclusions ε X s) : AllConclusions
+structure StrictStability.Affine.LineConclusions {d : ℕ} (ε : ℚ) (X : RationalFamily.Data 3 d) (s : ℕ) : Prop
+number of parameters: 4
+fields:
+  StrictStability.Affine.LineConclusions.scale : 0 < s
+  StrictStability.Affine.LineConclusions.simulates : Affine.Simulates X s
+  StrictStability.Affine.LineConclusions.controlled : Affine.Controlled ε X
+  StrictStability.Affine.LineConclusions.promise : Affine.Bounds ε X
+  StrictStability.Affine.LineConclusions.periodic : ∀ (t : ℝ),
+      0 ≤ t →
+        t ≤ 1 →
+          ∀ (w : List (Fin 2)),
+            w ≠ [] → ∃ C r, 0 < C ∧ 0 < r ∧ r < 1 ∧ ∀ (n : ℕ), ‖word (Affine.family X t) w ^ n‖ ≤ C * r ^ n
+  StrictStability.Affine.LineConclusions.boundary : ∀ (t : ℝ),
+      0 ≤ t → t ≤ 1 → jsr (Affine.family X t) = 1 → ¬Affine.Attains (Affine.family X t)
+  StrictStability.Affine.LineConclusions.nonattainment : ∃ z,
+      jsr (Affine.family X (Affine.parameter z)) = 1 ∧ ¬Affine.Attains (Affine.family X (Affine.parameter z))
+  StrictStability.Affine.LineConclusions.translation : Primrec (Affine.instanceAt X s)
+  StrictStability.Affine.LineConclusions.codeCases : Affine.CodeCases ε X s
+  StrictStability.Affine.LineConclusions.promised : Affine.PromiseConclusions ε X
+  StrictStability.Affine.LineConclusions.stableComplete : CEComplete (Affine.StableAt X)
+  StrictStability.Affine.LineConclusions.stableUndecidable : ¬ComputablePred (Affine.StableAt X)
+  StrictStability.Affine.LineConclusions.equalityComplete : CoCEComplete fun z =>
+      jsr (Affine.family X (Affine.parameter z)) = 1
+  StrictStability.Affine.LineConclusions.equalityNotRE : ¬REPred fun z => jsr (Affine.family X (Affine.parameter z)) = 1
+  StrictStability.Affine.LineConclusions.equalityUndecidable : ¬ComputablePred fun z =>
+        jsr (Affine.family X (Affine.parameter z)) = 1
+  StrictStability.Affine.LineConclusions.noCutoff : ∀ (b : ℕ → ℕ),
+      Computable b →
+        ∃ e,
+          let z := Affine.address s e;
+          Affine.StableAt X z ∧ ∀ n ≤ b (Affine.bits z), 0 < n → 1 ≤ peak (Affine.family X (Affine.parameter z)) n
+  StrictStability.Affine.LineConclusions.noGap : ∀ (p q : ℕ → ℕ),
+      Computable q →
+        (∀ (n : ℕ), 0 < p n) →
+          (∀ (n : ℕ), 0 < q n) →
+            ∃ e,
+              let z := Affine.address s e;
+              Affine.StableAt X z ∧
+                1 - jsr (Affine.family X (Affine.parameter z)) < ↑(p (Affine.bits z)) / ↑(q (Affine.bits z))
+constructor:
+  StrictStability.Affine.LineConclusions.mk {d : ℕ} {ε : ℚ} {X : RationalFamily.Data 3 d} {s : ℕ} (scale : 0 < s)
+    (simulates : Affine.Simulates X s) (controlled : Affine.Controlled ε X) (promise : Affine.Bounds ε X)
+    (periodic :
+      ∀ (t : ℝ),
+        0 ≤ t →
+          t ≤ 1 →
+            ∀ (w : List (Fin 2)),
+              w ≠ [] → ∃ C r, 0 < C ∧ 0 < r ∧ r < 1 ∧ ∀ (n : ℕ), ‖word (Affine.family X t) w ^ n‖ ≤ C * r ^ n)
+    (boundary : ∀ (t : ℝ), 0 ≤ t → t ≤ 1 → jsr (Affine.family X t) = 1 → ¬Affine.Attains (Affine.family X t))
+    (nonattainment :
+      ∃ z, jsr (Affine.family X (Affine.parameter z)) = 1 ∧ ¬Affine.Attains (Affine.family X (Affine.parameter z)))
+    (translation : Primrec (Affine.instanceAt X s)) (codeCases : Affine.CodeCases ε X s)
+    (promised : Affine.PromiseConclusions ε X) (stableComplete : CEComplete (Affine.StableAt X))
+    (stableUndecidable : ¬ComputablePred (Affine.StableAt X))
+    (equalityComplete : CoCEComplete fun z => jsr (Affine.family X (Affine.parameter z)) = 1)
+    (equalityNotRE : ¬REPred fun z => jsr (Affine.family X (Affine.parameter z)) = 1)
+    (equalityUndecidable : ¬ComputablePred fun z => jsr (Affine.family X (Affine.parameter z)) = 1)
+    (noCutoff :
+      ∀ (b : ℕ → ℕ),
+        Computable b →
+          ∃ e,
+            let z := Affine.address s e;
+            Affine.StableAt X z ∧ ∀ n ≤ b (Affine.bits z), 0 < n → 1 ≤ peak (Affine.family X (Affine.parameter z)) n)
+    (noGap :
+      ∀ (p q : ℕ → ℕ),
+        Computable q →
+          (∀ (n : ℕ), 0 < p n) →
+            (∀ (n : ℕ), 0 < q n) →
+              ∃ e,
+                let z := Affine.address s e;
+                Affine.StableAt X z ∧
+                  1 - jsr (Affine.family X (Affine.parameter z)) < ↑(p (Affine.bits z)) / ↑(q (Affine.bits z))) :
+    Affine.LineConclusions ε X s
+structure StrictStability.Affine.PromiseConclusions {d : ℕ} (ε : ℚ) (X : RationalFamily.Data 3 d) : Prop
+number of parameters: 3
+fields:
+  StrictStability.Affine.PromiseConclusions.recognize : REPred fun y => jsr (RationalFamily.decode y) < 1
+  StrictStability.Affine.PromiseConclusions.hard : ∀ (q : ℕ → Prop),
+      REPred q →
+        ∃ f,
+          Computable f ∧
+            ∀ (n : ℕ),
+              let A := RationalFamily.decode (Affine.data X (f n));
+              Affine.PairPromise ε A ∧ (q n ↔ jsr A < 1) ∧ (¬q n ↔ jsr A = 1)
+  StrictStability.Affine.PromiseConclusions.equalityHard : ∀ (q : ℕ → Prop),
+      (REPred fun n => ¬q n) →
+        ∃ f,
+          Computable f ∧
+            ∀ (n : ℕ),
+              let A := RationalFamily.decode (Affine.data X (f n));
+              Affine.PairPromise ε A ∧ (q n ↔ jsr A = 1)
+  StrictStability.Affine.PromiseConclusions.noEqualityRecognizer : ¬∃ p,
+        REPred p ∧
+          ∀ (y : RationalFamily.Data 2 d),
+            Affine.PairPromise ε (RationalFamily.decode y) → (p y ↔ jsr (RationalFamily.decode y) = 1)
+  StrictStability.Affine.PromiseConclusions.undecidable : ¬∃ p,
+        ComputablePred p ∧
+          ∀ (y : RationalFamily.Data 2 d),
+            Affine.PairPromise ε (RationalFamily.decode y) → (p y ↔ jsr (RationalFamily.decode y) < 1)
+constructor:
+  StrictStability.Affine.PromiseConclusions.mk {d : ℕ} {ε : ℚ} {X : RationalFamily.Data 3 d}
+    (recognize : REPred fun y => jsr (RationalFamily.decode y) < 1)
+    (hard :
+      ∀ (q : ℕ → Prop),
+        REPred q →
+          ∃ f,
+            Computable f ∧
+              ∀ (n : ℕ),
+                let A := RationalFamily.decode (Affine.data X (f n));
+                Affine.PairPromise ε A ∧ (q n ↔ jsr A < 1) ∧ (¬q n ↔ jsr A = 1))
+    (equalityHard :
+      ∀ (q : ℕ → Prop),
+        (REPred fun n => ¬q n) →
+          ∃ f,
+            Computable f ∧
+              ∀ (n : ℕ),
+                let A := RationalFamily.decode (Affine.data X (f n));
+                Affine.PairPromise ε A ∧ (q n ↔ jsr A = 1))
+    (noEqualityRecognizer :
+      ¬∃ p,
+          REPred p ∧
+            ∀ (y : RationalFamily.Data 2 d),
+              Affine.PairPromise ε (RationalFamily.decode y) → (p y ↔ jsr (RationalFamily.decode y) = 1))
+    (undecidable :
+      ¬∃ p,
+          ComputablePred p ∧
+            ∀ (y : RationalFamily.Data 2 d),
+              Affine.PairPromise ε (RationalFamily.decode y) → (p y ↔ jsr (RationalFamily.decode y) < 1)) :
+    Affine.PromiseConclusions ε X
+'StrictStability.Folding.clock_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Phase.Integrated.free_directives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Queue.finite_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Simulation.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Graph.Input.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.Coding.coding_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.program_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.main_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.fixed_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.all_conclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.local_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictStability.substochastic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+StrictStability.overlap_iff {ι d : Type} [Fintype ι] [Nonempty ι] [Fintype d] [Nonempty d] [DecidableEq d]
+  (A : ι → Matrix d d ℝ) (i j k l : d) (a : ℝ) (ha : 0 < a) (ha' : a < 1) (hij : i ≠ j) (hkl : k ≠ l)
+  (ho : i = k ∨ i = l ∨ j = k ∨ j = l)
+  (hnear : ∀ (b : ι) (p q : d), |A b p q - 1 / ↑(Fintype.card d)| ≤ 1 / (16 * ↑(Fintype.card d)))
+  (hr : ∀ (b : ι) (p : d), rowsum (A b) p = Margins.profile i j p a)
+  (hc : ∀ (b : ι) (q : d), ∑ p, A b p q = Margins.profile k l q a) : jsr A < 1 ↔ i = l ∨ j = k
+'StrictStability.overlap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
