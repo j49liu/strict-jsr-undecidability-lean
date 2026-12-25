@@ -4,7 +4,7 @@ This repository contains a Lean 4 proof that no algorithm decides whether two st
 
 The formalization accompanies the following paper. Result numbers below refer to it.
 
-> Jun Liu. *Undecidability of strict stability for two positive rational matrices*. Zenodo preprint, 23 December 2026. [doi:10.5281/zenodo.25552672](https://doi.org/10.5281/zenodo.25552672)
+> Jun Liu. *Undecidability of strict stability for two positive rational matrices*. Zenodo preprint, 23 December 2026. [doi:10.5281/zenodo.25552672](https://doi.org/10.5281/zenodo.25552672). Also [hexagon:2612.06421v1](https://hexagonmath.org/2612.06421v1) ([PDF](2612.06421v1.pdf)).
 
 ## Main theorems
 
